@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dendron_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dendron
+      POSTGRES_PASSWORD: dendron_password
+      POSTGRES_DB: dendron
+    ports:
+      - "5432:5432"
+    volumes:
+      - dendron_pgdata:/var/lib/postgresql/data
+
+volumes:
+  dendron_pgdata:
